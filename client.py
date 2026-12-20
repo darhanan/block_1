@@ -12,7 +12,7 @@ from blockchain.storage import StorageError, add_record, load_chain
 from blockchain.verification import verify_chain
 
 AUTHOR = "Darkhan Tynyshtyk"
-INTERFACE = "Darkhan Tynyshtyk"
+INTERFACE = "automatic"
 
 MENU = """1. Add a record
 2. Show waiting records

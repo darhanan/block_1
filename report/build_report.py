@@ -31,7 +31,7 @@ table { border-collapse: collapse; width: 100%; }
 td, th { border: 0.5pt solid #b5bcc6; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 tr { break-inside: avoid; }
 img { display: block; max-width: 100%; max-height: 215mm; margin: 4pt auto 12pt; }
-.before-image { break-after: avoid; }
+.before-image, p:has(+ pre) { break-after: avoid; }
 """
 
 

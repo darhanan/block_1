@@ -104,4 +104,6 @@ right). The check needs only the record, this list and the root from the header,
 
 ## Use of AI
 
-He was like my teacher and guided me
+The AI tool is Claude Code. The project was written together with it: it explained the steps, generated part
+of the code and drafted the report. `PROMPTS.md` records the topics, and the report says who did what in
+each task.

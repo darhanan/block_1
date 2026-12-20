@@ -1,3 +1,17 @@
+# Prompts
+
+Tool: Claude Code.
+
+## Final check and report (2026-12-20)
+
+Prompt (in Russian): "чекни и сделай мне репорт пдф этот проект я сделал и проверь все ли норм здесь и вообще
+проверь весь проект".
+
+Result: Claude Code reviewed the project, ran the tests, corrected the interface label in `client.py`, updated
+the AI section of `README.md` and this file, and wrote `report/draft.md`.
+
+## Work on the tasks
+
 Getting started
 1. Agree on how the AI will help
 Sample reply
