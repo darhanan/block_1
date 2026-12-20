@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+# Local blockchain data
+/*.json
+*.tmp
+# The assignment text and the built report (the report contains the hash of the last commit)
+*.pdf
