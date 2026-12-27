@@ -331,3 +331,13 @@ for name in names:
     counts[name] = counts.get(name, 0) + 1
 print(counts)
 What the
+
+# Assignment 2
+
+Tool: Claude Code (model Claude Opus 5.6), 27 December 2026.
+
+The request, translated from Russian: "https://github.com/darhanan/block_1 is the first assignment. Do
+Assignment_2_edited.pdf in my name, Darkhan Tynyshtyk, SE-2523."
+
+What the AI did: it read the assignment and the repository, wrote the code and the tests for Tasks 1-7, ran the
+demonstration scenario in two terminal windows, took the screenshots, and wrote the README and the report.
