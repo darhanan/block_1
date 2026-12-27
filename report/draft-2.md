@@ -17,7 +17,7 @@ Claude Code wrote the code, the tests, the README and this report, ran the progr
 - Last commit of Assignment 1: `3cbd936f2666ab98d1c8cf3aaab5de07d44e0c89`
 - Last commit of Assignment 2: `{{LAST_COMMIT}}`
 
-Output of `git shortlog -sn`. The commits were made by Claude Code from the student's Git account and have the line `Co-Authored-By: Claude Opus 5.6`:
+Output of `git shortlog -sn`. The Assignment 2 commits were made by Claude Code from the student's Git account and have the line `Co-Authored-By: Claude Opus 5.6`:
 
 ```
 {{SHORTLOG}}
