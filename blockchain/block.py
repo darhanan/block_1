@@ -1,37 +1,31 @@
-"""Blocks: a header, a body with the records, and the hash of the header."""
-
-import json
-from datetime import datetime, timezone
+"""Blocks: a header, a body with the transactions, and the hash of the header."""
 
 from sha256_scratch import sha256_hex
 
 from .merkle import merkle_root
+from .transaction import current_time, to_text
 
 NO_PREVIOUS_HASH = "0" * 64
-GENESIS_MESSAGE = "Genesis: my first blockchain, Assignment 1"
-
-
-def current_time():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+NO_VALIDATOR = "genesis"
 
 
 def block_hash(header):
-    """Hash of the header. Sorted JSON gives the same text for the same values."""
-    return sha256_hex(json.dumps(header, sort_keys=True))
+    """Hash of the header without the signature, because the signature is made from this hash."""
+    return sha256_hex(to_text({name: value for name, value in header.items() if name != "signature"}))
 
 
-def create_block(number, previous_hash, miner, records):
-    """Create a block whose mining number is still 0."""
+def block_records(transactions):
+    """The texts for the leaves of the Merkle tree: whole transactions with their signatures."""
+    return [to_text(transaction) for transaction in transactions]
+
+
+def create_block(number, previous_hash, validator, transactions):
+    """Create a block without a signature."""
     header = {
         "number": number,
         "time": current_time(),
         "previous_hash": previous_hash,
-        "merkle_root": merkle_root(records),
-        "miner": miner,
-        "nonce": 0,
+        "merkle_root": merkle_root(block_records(transactions)),
+        "validator": validator,
     }
-    return {"header": header, "records": list(records), "hash": block_hash(header)}
-
-
-def create_genesis_block():
-    return create_block(0, NO_PREVIOUS_HASH, "genesis", [GENESIS_MESSAGE])
+    return {"header": header, "transactions": list(transactions), "hash": block_hash(header)}
