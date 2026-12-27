@@ -1,7 +1,8 @@
 __pycache__/
 .DS_Store
-# Local blockchain data
+# Local blockchain data and wallets with private keys
 /*.json
+*wallet*.json
 *.tmp
 # The assignment text and the built report (the report contains the hash of the last commit)
 *.pdf
