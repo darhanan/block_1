@@ -1,4 +1,4 @@
-"""Build report/report.pdf from report/draft.md.
+"""Build report/report-2.pdf from report/draft-2.md.
 
 Run from the project folder after the last commit was pushed: python3 report/build_report.py
 Add --preview to build the PDF before the push. The script needs Google Chrome (macOS).
@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPORT = Path(__file__).resolve().parent
 PROJECT = REPORT.parent
-BRANCH = "assignment-1"
+BRANCH = "assignment-2"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SNIPPET = re.compile(r"\*\*Code snippet:\*\* `([^`]+)`, lines (\d+)-(\d+)\n\n```python\n(.*?)\n```", re.S)
 STYLE = """
@@ -42,8 +42,8 @@ def git(*arguments):
 
 def check_snippets(text, commit):
     snippets = SNIPPET.findall(text)
-    if len(snippets) != 6:
-        sys.exit(f"Expected 6 code snippets, found {len(snippets)}")
+    if len(snippets) != 7:
+        sys.exit(f"Expected 7 code snippets, found {len(snippets)}")
     for path, first, last, code in snippets:
         lines = git("show", f"{commit}:{path}").split("\n")[int(first) - 1:int(last)]
         if "\n".join(lines) != code:
@@ -109,21 +109,21 @@ def main():
         remote = git("ls-remote", "origin", f"refs/heads/{BRANCH}").split("\t")[0]
         if remote != commit:
             sys.exit(f"Push the last commit to the branch {BRANCH} first")
-    text = (REPORT / "draft.md").read_text(encoding="utf-8")
+    text = (REPORT / "draft-2.md").read_text(encoding="utf-8")
     check_snippets(text, commit)
     text = text.replace("{{LAST_COMMIT}}", commit)
     text = text.replace("{{SHORTLOG}}", git("shortlog", "-sn", "HEAD"))
     text = text.replace("{{LOG}}", git("log", "--oneline", "--no-decorate"))
-    page = f'<!DOCTYPE html><meta charset="utf-8"><title>Assignment 1 report</title><style>{STYLE}</style>{to_html(text)}'
+    page = f'<!DOCTYPE html><meta charset="utf-8"><title>Assignment 2 report</title><style>{STYLE}</style>{to_html(text)}'
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         source = Path(folder, "report.html")
         source.write_text(page, encoding="utf-8")
         subprocess.run(
             [CHROME, "--headless", f"--user-data-dir={folder}/profile", "--no-pdf-header-footer",
-             f"--print-to-pdf={REPORT / 'report.pdf'}", source.as_uri()],
+             f"--print-to-pdf={REPORT / 'report-2.pdf'}", source.as_uri()],
             check=True, capture_output=True, timeout=90,
         )
-    print(f"Built report/report.pdf for commit {commit}")
+    print(f"Built report/report-2.pdf for commit {commit}")
 
 
 if __name__ == "__main__":
